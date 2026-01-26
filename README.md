@@ -1,4 +1,4 @@
-# 👋 Hi, I'm Sivanesan  
+# 👋 Hi, I'm Sivanesan  R R
 ### 🧩 AIoT Innovator | Edge AI Developer | Embedded Systems Enthusiast  
 
 💡 I’m passionate about building **AI-powered IoT systems** for healthcare, smart environments, and human performance monitoring.
