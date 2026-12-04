@@ -118,12 +118,13 @@ def render_header(t):
     body = (
         f'<rect x="1" y="1" width="1198" height="184" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
         f'<rect x="2" y="2" width="1196" height="182" rx="11" fill="url(#g)"/>'
-        f'<rect x="36" y="28" width="318" height="26" rx="13" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<rect x="36" y="28" width="276" height="26" rx="13" fill="{t["card"]}" stroke="{t["border"]}"/>'
         f'<circle cx="53" cy="41" r="4" fill="{t["mint"]}" class="p"/>'
-        f'<text x="66" y="45" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="0.8">SOFTWARE · APPLIED AI · AIOT SYSTEMS</text>'
+        f'<text x="66" y="45" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="0.8">SOFTWARE · APPLIED AI · AIOT</text>'
         f'<text x="1164" y="45" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">@{esc(USER)}</text>'
-        f'<text x="36" y="110" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="-1">Sivanesan R R</text>'
-        f'<text x="36" y="146" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="15.5">Building scalable backend services, applied ML inference pipelines, and deterministic embedded firmware.</text>'
+        f'<text x="36" y="110" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="-1">'
+        f'Hi, I’m Sivanesan<tspan fill="{t["accent"]}">.</tspan><tspan fill="{t["mint"]}" class="p">_</tspan></text>'
+        f'<text x="36" y="146" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="15.5">I build software that scales in the cloud, reasons with ML, and runs deterministically on bare metal.</text>'
     )
     return svg_wrap(186, body, t)
 
@@ -142,9 +143,9 @@ def render_sec(num, title, tag, t):
 def render_whoami(t):
     body = (
         f'<rect x="1" y="1" width="1198" height="146" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
-        f'<text x="28" y="36" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="15" font-weight="600">Developer working across distributed web backends, applied AI/ML pipelines, and cyber-physical systems.</text>'
-        f'<text x="28" y="64" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">I architect async Python and TypeScript APIs, dense vector retrieval and NLI verification services, and relational data workflows,</text>'
-        f'<text x="28" y="85" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">connecting cloud control planes down to deterministic C++ and FreeRTOS firmware on edge hardware.</text>'
+        f'<text x="28" y="36" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="15" font-weight="600">Hey! I’m a software engineer building across cloud backends, applied AI/ML, and cyber-physical systems.</text>'
+        f'<text x="28" y="64" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">Most of my work revolves around async Python and TypeScript APIs, dense vector retrieval and NLI pipelines, and relational data</text>'
+        f'<text x="28" y="85" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">workflows—connecting web control planes down to deterministic C++ and FreeRTOS firmware on edge hardware.</text>'
         f'<line x1="28" y1="104" x2="1172" y2="104" stroke="{t["border"]}"/>'
         f'<text x="28" y="128" fill="{t["mint"]}" font-family="{FONT_MONO}" font-size="12" font-weight="700">PRIMARY:</text>'
         f'<text x="102" y="128" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="12">Backend &amp; Full-Stack SDE</text>'
@@ -203,14 +204,14 @@ def render_projects(t):
         (
             "FactGuard AI",
             "BACKEND · NLP · DOCKER",
-            "Asynchronous audio transcription and claim-verification engine orchestrating faster-whisper, spaCy, BAAI/bge-m3 retrieval, and Cross-Encoder NLI via FastAPI.",
+            "Async audio transcription and claim-verification service orchestrating faster-whisper, spaCy, BAAI/bge-m3 retrieval, and Cross-Encoder NLI.",
             "Python · FastAPI · Pytest · Docker",
             t["mint"],
         ),
         (
             "Smart Campus Energy Orchestrator",
             "FULL-STACK · IOT · SQL",
-            "Real-time power telemetry platform and automated hardware load-interlock system connecting distributed ESP32 nodes to a Next.js and PostgreSQL stack.",
+            "Real-time power telemetry platform and automated hardware load-interlock system linking distributed ESP32 nodes to Next.js and PostgreSQL.",
             "Next.js · Node.js · PostgreSQL · REST",
             t["accent"],
         ),
@@ -248,7 +249,7 @@ def render_projects(t):
         col, row = idx % 2, idx // 2
         x = 1 + col * 606
         y = 1 + row * 144
-        lines = textwrap.wrap(desc, width=72)
+        lines = textwrap.wrap(desc, width=74)
         line1 = lines[0] if len(lines) > 0 else ""
         line2 = lines[1] if len(lines) > 1 else ""
         parts.append(
@@ -328,7 +329,7 @@ def render_footer(t):
     body = (
         f'<rect x="1" y="1" width="1198" height="58" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
         f'<circle cx="26" cy="30" r="4" fill="{t["mint"]}" class="p"/>'
-        f'<text x="40" y="34" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">STATUS: BUILDING DISTRIBUTED SOFTWARE &amp; INTELLIGENT EDGE SYSTEMS</text>'
+        f'<text x="40" y="34" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">THANKS FOR DROPPING BY — ALWAYS DOWN TO TALK SYSTEMS, AI &amp; HARDWARE</text>'
         f'<text x="1174" y="34" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">github.com/{esc(USER)}</text>'
     )
     return svg_wrap(60, body, t)
