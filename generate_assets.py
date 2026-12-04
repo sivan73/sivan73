@@ -1,5 +1,6 @@
 import json
 import os
+import textwrap
 import urllib.request
 
 USER = "sivan73"
@@ -35,6 +36,7 @@ THEMES = {
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+IGNORED_LANGS = {"HTML", "CSS", "SCSS", "Less", "Makefile", "CMake"}
 
 
 def esc(s):
@@ -50,30 +52,46 @@ def fetch_gh(user):
         req = urllib.request.Request(f"https://api.github.com/users/{user}", headers=headers)
         with urllib.request.urlopen(req, timeout=8) as r:
             u = json.loads(r.read().decode())
+
         req_r = urllib.request.Request(
-            f"https://api.github.com/users/{user}/repos?per_page=100&type=owner", headers=headers
+            f"https://api.github.com/users/{user}/repos?per_page=100&type=owner&sort=updated",
+            headers=headers,
         )
         with urllib.request.urlopen(req_r, timeout=8) as r:
-            repos = json.loads(r.read().decode())
-        stars = sum(x.get("stargazers_count", 0) for x in repos if not x.get("fork"))
-        langs = {}
-        for x in repos:
-            lg = x.get("language")
-            if lg and not x.get("fork"):
-                langs[lg] = langs.get(lg, 0) + 1
-        top = sorted(langs.items(), key=lambda kv: kv[1], reverse=True)[:5]
+            repos = [x for x in json.loads(r.read().decode()) if not x.get("fork")]
+
+        stars = sum(x.get("stargazers_count", 0) for x in repos)
+        lang_bytes = {}
+
+        for x in repos[:25]:
+            lang_url = x.get("languages_url")
+            if not lang_url:
+                continue
+            try:
+                lreq = urllib.request.Request(lang_url, headers=headers)
+                with urllib.request.urlopen(lreq, timeout=5) as lr:
+                    ldata = json.loads(lr.read().decode())
+                for lg, b in ldata.items():
+                    if lg not in IGNORED_LANGS:
+                        lang_bytes[lg] = lang_bytes.get(lg, 0) + b
+            except Exception:
+                lg = x.get("language")
+                if lg and lg not in IGNORED_LANGS:
+                    lang_bytes[lg] = lang_bytes.get(lg, 0) + 1000
+
+        top = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:5]
         return {
-            "repos": u.get("public_repos", 18),
-            "followers": u.get("followers", 12),
+            "repos": u.get("public_repos", len(repos)),
+            "followers": u.get("followers", 2),
             "stars": stars,
-            "langs": top or [("Python", 9), ("C++", 5), ("TypeScript", 4), ("JavaScript", 3)],
+            "langs": top or [("Python", 45), ("C++", 25), ("TypeScript", 18), ("JavaScript", 12)],
         }
     except Exception:
         return {
-            "repos": 18,
-            "followers": 12,
-            "stars": 15,
-            "langs": [("Python", 9), ("C++", 5), ("TypeScript", 4), ("JavaScript", 3)],
+            "repos": 15,
+            "followers": 2,
+            "stars": 1,
+            "langs": [("Python", 45), ("C++", 25), ("TypeScript", 18), ("JavaScript", 12)],
         }
 
 
@@ -98,26 +116,24 @@ def svg_wrap(h, body, t):
 
 def render_header(t):
     body = (
-        f'<rect x="1" y="1" width="1198" height="218" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
-        f'<rect x="2" y="2" width="1196" height="216" rx="11" fill="url(#g)"/>'
-        f'<rect x="36" y="28" width="290" height="26" rx="13" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<rect x="1" y="1" width="1198" height="184" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
+        f'<rect x="2" y="2" width="1196" height="182" rx="11" fill="url(#g)"/>'
+        f'<rect x="36" y="28" width="318" height="26" rx="13" fill="{t["card"]}" stroke="{t["border"]}"/>'
         f'<circle cx="53" cy="41" r="4" fill="{t["mint"]}" class="p"/>'
-        f'<text x="66" y="45" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="0.8">SDE · APPLIED AI · AIOT SYSTEMS</text>'
-        f'<text x="1164" y="45" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">SYS.REV // 2026.12 · CHENNAI, IN</text>'
-        f'<text x="36" y="112" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="46" font-weight="800" letter-spacing="-1">Sivanesan R R</text>'
-        f'<text x="36" y="146" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="16">Building scalable backend services, applied ML inference pipelines, and deterministic embedded firmware.</text>'
-        f'<line x1="36" y1="172" x2="1164" y2="172" stroke="{t["border"]}"/>'
-        f'<text x="36" y="198" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="12" font-weight="700">SRMIST B.TECH CSE (IOT) \'27</text>'
-        f'<text x="255" y="198" fill="{t["sub"]}" font-family="{FONT_MONO}" font-size="12">·  VP, IoT Alliance &amp; Quality Club  ·  Ex-UROP Researcher  ·  Patent-Pending Edge AI</text>'
+        f'<text x="66" y="45" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="0.8">SOFTWARE · APPLIED AI · AIOT SYSTEMS</text>'
+        f'<text x="1164" y="45" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">@{esc(USER)}</text>'
+        f'<text x="36" y="110" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="-1">Sivanesan R R</text>'
+        f'<text x="36" y="146" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="15.5">Building scalable backend services, applied ML inference pipelines, and deterministic embedded firmware.</text>'
     )
-    return svg_wrap(220, body, t)
+    return svg_wrap(186, body, t)
 
 
 def render_sec(num, title, tag, t):
+    line_start = 42 + (len(title) + 2) * 9 + 18
     body = (
         f'<text x="4" y="28" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.2">{esc(num)}</text>'
         f'<text x="42" y="28" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="1.5">— {esc(title)}</text>'
-        f'<line x1="250" y1="24" x2="1030" y2="24" stroke="{t["border"]}"/>'
+        f'<line x1="{line_start}" y1="24" x2="1030" y2="24" stroke="{t["border"]}"/>'
         f'<text x="1196" y="28" text-anchor="end" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11">{esc(tag)}</text>'
     )
     return svg_wrap(42, body, t)
@@ -126,9 +142,9 @@ def render_sec(num, title, tag, t):
 def render_whoami(t):
     body = (
         f'<rect x="1" y="1" width="1198" height="146" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
-        f'<text x="28" y="36" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="15" font-weight="600">Software engineer focused on distributed backends, full-stack web platforms, and production AI/ML—grounded in cyber-physical systems.</text>'
-        f'<text x="28" y="64" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">I architect async Python and TypeScript services, dense vector retrieval and NLI verification engines, and relational data pipelines, connecting</text>'
-        f'<text x="28" y="85" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">cloud control planes directly down to deterministic C++ and FreeRTOS firmware on microcontroller hardware.</text>'
+        f'<text x="28" y="36" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="15" font-weight="600">Developer working across distributed web backends, applied AI/ML pipelines, and cyber-physical systems.</text>'
+        f'<text x="28" y="64" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">I architect async Python and TypeScript APIs, dense vector retrieval and NLI verification services, and relational data workflows,</text>'
+        f'<text x="28" y="85" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="14">connecting cloud control planes down to deterministic C++ and FreeRTOS firmware on edge hardware.</text>'
         f'<line x1="28" y1="104" x2="1172" y2="104" stroke="{t["border"]}"/>'
         f'<text x="28" y="128" fill="{t["mint"]}" font-family="{FONT_MONO}" font-size="12" font-weight="700">PRIMARY:</text>'
         f'<text x="102" y="128" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="12">Backend &amp; Full-Stack SDE</text>'
@@ -142,15 +158,33 @@ def render_whoami(t):
 
 def render_ecosystem(t):
     cols = [
-        ("01 // CLIENT & CONTROL PLANE", "Full-Stack & Data Layer", "Next.js · React · Node.js · PostgreSQL · Three.js", "REST APIs, dashboards, relational schemas & load interlocks", t["accent"]),
-        ("02 // API & ML INFERENCE", "Async Backend & AI Layer", "FastAPI · BGE-M3 · Cross-Encoder NLI · Docker", "Async workers, dense vector search, Whisper STT & Pytest", t["mint"]),
-        ("03 // EDGE & DETERMINISTIC", "AIoT & Firmware Layer", "ESP32-S3 · FreeRTOS · C++ · Raspberry Pi", "Dual-core task scheduling, 16-bit ADC & 63.2 ms inference", t["amber"]),
+        (
+            "01 // CLIENT & CONTROL PLANE",
+            "Full-Stack & Data Layer",
+            "Next.js · React · Node.js · PostgreSQL",
+            "REST APIs, dashboards & relational schemas",
+            t["accent"],
+        ),
+        (
+            "02 // API & ML INFERENCE",
+            "Async Backend & AI Layer",
+            "FastAPI · BGE-M3 · NLI · Docker",
+            "Async workers, vector search & Pytest suites",
+            t["mint"],
+        ),
+        (
+            "03 // EDGE & DETERMINISTIC",
+            "AIoT & Firmware Layer",
+            "ESP32-S3 · FreeRTOS · C++ · RPi",
+            "Dual-core RTOS, ADC & 63.2 ms inference",
+            t["amber"],
+        ),
     ]
     parts = []
     for i, (k, title, stack, desc, c) in enumerate(cols):
         x = 1 + i * 408
         parts.append(
-            f'<rect x="{x}" y="1" width="382" height="178" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
+            f'<rect x="{x}" y="1" width="382" height="174" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
             f'<circle cx="{x+24}" cy="28" r="4" fill="{c}"/>'
             f'<text x="{x+36}" y="32" fill="{c}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(k)}</text>'
             f'<text x="{x+22}" y="66" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="18" font-weight="700">{esc(title)}</text>'
@@ -160,52 +194,72 @@ def render_ecosystem(t):
         )
         if i < 2:
             lx = x + 382
-            parts.append(f'<line x1="{lx}" y1="90" x2="{lx+26}" y2="90" stroke="{c}" stroke-width="2" class="f"/>')
-    return svg_wrap(180, "".join(parts), t)
+            parts.append(f'<line x1="{lx}" y1="88" x2="{lx+26}" y2="88" stroke="{c}" stroke-width="2" class="f"/>')
+    return svg_wrap(176, "".join(parts), t)
 
 
 def render_projects(t):
     items = [
-        ("FactGuard AI", "BACKEND · NLP · DOCKER", "Async audio transcription and claim-verification service orchestrating faster-whisper, spaCy, BAAI/bge-m3 retrieval, and Cross-Encoder NLI via FastAPI.", "FastAPI · Pytest · Docker", t["mint"]),
-        ("Smart Campus Energy Orchestrator", "FULL-STACK · IOT · SQL", "Real-time campus power telemetry platform and automated hardware load-interlock system connecting ESP32 nodes to a Next.js and PostgreSQL stack.", "Next.js · Node.js · PostgreSQL", t["accent"]),
-        ("Femura", "APPLIED ML · XAI · REACT", "Explainable PCOS risk screening web app using BalancedRandomForest and SMOTE with per-prediction SHAP and LIME feature attributions.", "scikit-learn · SHAP · React", t["mint"]),
-        ("Breath-Based Intoxication Detector", "PATENT-PENDING · AIOT", "Dual-core FreeRTOS firmware on ESP32-S3 sampling MQ-3/7/135 and HX710B sensors via 16-bit ADS1115 with async Firebase telemetry.", "63.2 ms Inference · C++ · RTOS", t["amber"]),
-        ("HomeLander", "ROBOTICS · SLAM · EDGE", "Autonomous indoor navigation rover fusing 9-DOF MPU-9250 IMU odometry with servo-swept ultrasonic ranging for real-time occupancy mapping.", "Raspberry Pi 3A+ · Python", t["amber"]),
-        ("IoT Alliance Onboarding Portal", "WEB PLATFORM · 3D", "Centralized member-onboarding and club operations web portal built for SRMIST's student chapter with interactive 3D visuals.", "Node.js · REST · Three.js", t["accent"]),
+        (
+            "FactGuard AI",
+            "BACKEND · NLP · DOCKER",
+            "Asynchronous audio transcription and claim-verification engine orchestrating faster-whisper, spaCy, BAAI/bge-m3 retrieval, and Cross-Encoder NLI via FastAPI.",
+            "Python · FastAPI · Pytest · Docker",
+            t["mint"],
+        ),
+        (
+            "Smart Campus Energy Orchestrator",
+            "FULL-STACK · IOT · SQL",
+            "Real-time power telemetry platform and automated hardware load-interlock system connecting distributed ESP32 nodes to a Next.js and PostgreSQL stack.",
+            "Next.js · Node.js · PostgreSQL · REST",
+            t["accent"],
+        ),
+        (
+            "Femura",
+            "APPLIED ML · XAI · REACT",
+            "Explainable PCOS risk screening web app using BalancedRandomForest and SMOTE with per-prediction SHAP and LIME feature attributions.",
+            "Python · scikit-learn · SHAP · React",
+            t["mint"],
+        ),
+        (
+            "Breath-Based Intoxication Detector",
+            "AIOT · RTOS · EDGE ML",
+            "Dual-core FreeRTOS firmware on ESP32-S3 sampling MQ-3, MQ-7, MQ-135, and HX710B sensors via 16-bit ADS1115 with async Firebase telemetry.",
+            "63.2 ms Inference · C++ · FreeRTOS",
+            t["amber"],
+        ),
+        (
+            "HomeLander",
+            "ROBOTICS · SLAM · EDGE",
+            "Autonomous indoor navigation rover fusing 9-DOF MPU-9250 IMU odometry with servo-swept ultrasonic ranging for real-time occupancy mapping.",
+            "Raspberry Pi 3A+ · Python · Sensor Fusion",
+            t["amber"],
+        ),
+        (
+            "BLE-MQTT Remote Control Hub",
+            "IOT · TLS · SERVERLESS",
+            "ESP32 BLE HID bridge paired with HiveMQ Cloud TLS MQTT messaging and a low-latency web control interface for set-top media devices.",
+            "ESP32 · BLE HID · MQTT TLS · Web",
+            t["accent"],
+        ),
     ]
     parts = []
     for idx, (name, tag, desc, foot, c) in enumerate(items):
         col, row = idx % 2, idx // 2
         x = 1 + col * 606
-        y = 1 + row * 142
+        y = 1 + row * 144
+        lines = textwrap.wrap(desc, width=72)
+        line1 = lines[0] if len(lines) > 0 else ""
+        line2 = lines[1] if len(lines) > 1 else ""
         parts.append(
-            f'<rect x="{x}" y="{y}" width="592" height="130" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
+            f'<rect x="{x}" y="{y}" width="592" height="132" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
             f'<text x="{x+22}" y="{y+30}" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="16" font-weight="700">{esc(name)}</text>'
             f'<text x="{x+570}" y="{y+30}" text-anchor="end" fill="{c}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(tag)}</text>'
-            f'<text x="{x+22}" y="{y+58}" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="13">{esc(desc[:92])}</text>'
-            f'<text x="{x+22}" y="{y+77}" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="13">{esc(desc[92:].lstrip())}</text>'
-            f'<text x="{x+22}" y="{y+110}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11.5">{esc(foot)}</text>'
+            f'<text x="{x+22}" y="{y+58}" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="13">{esc(line1)}</text>'
+            f'<text x="{x+22}" y="{y+78}" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="13">{esc(line2)}</text>'
+            f'<text x="{x+22}" y="{y+112}" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11.5">{esc(foot)}</text>'
         )
-    return svg_wrap(416, "".join(parts), t)
-
-
-def render_telemetry(t):
-    metrics = [
-        ("63.2 ms", "EDGE INFERENCE LATENCY", t["mint"]),
-        ("06", "END-TO-END SYSTEMS", t["accent"]),
-        ("01", "PATENT-PENDING DEVICE", t["amber"]),
-        ("2ND PLACE", "CODE2CAREER '26", t["mint"]),
-        ("TOP 50", "SHINE HEALTHCARE '25", t["accent"]),
-    ]
-    parts = []
-    for i, (val, lbl, c) in enumerate(metrics):
-        x = 1 + i * 242
-        parts.append(
-            f'<rect x="{x}" y="1" width="230" height="96" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
-            f'<text x="{x+115}" y="46" text-anchor="middle" fill="{c}" font-family="{FONT_MONO}" font-size="22" font-weight="800">{esc(val)}</text>'
-            f'<text x="{x+115}" y="72" text-anchor="middle" fill="{t["sub"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">{esc(lbl)}</text>'
-        )
-    return svg_wrap(98, "".join(parts), t)
+    return svg_wrap(422, "".join(parts), t)
 
 
 def render_stats(gh, t):
@@ -238,57 +292,12 @@ def render_stats(gh, t):
         f'<text x="348" y="84" fill="{t["ink"]}" font-family="{FONT_MONO}" font-size="30" font-weight="800">{gh["followers"]}</text>'
         f'<text x="348" y="108" fill="{t["sub"]}" font-family="{FONT_MONO}" font-size="11">FOLLOWERS</text>'
         f'<line x1="486" y1="22" x2="486" y2="140" stroke="{t["border"]}"/>'
-        f'<text x="520" y="34" fill="{t["sub"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">LANGUAGE DISTRIBUTION</text>'
+        f'<text x="520" y="34" fill="{t["sub"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">CODEBASE DISTRIBUTION</text>'
         f'<clipPath id="bc"><rect x="{bar_x}" y="58" width="{bar_w}" height="12" rx="6"/></clipPath>'
         f'<g clip-path="url(#bc)">{"".join(segs)}</g>'
         f'{"".join(legends)}'
     )
     return svg_wrap(164, body, t)
-
-
-def render_timeline(t):
-    stops = [
-        ("2023", "SRMIST CSE (IoT)", "Started B.Tech · 8.4 CGPA"),
-        ("2024", "SRMKZILLA", "Editorial Associate Lead"),
-        ("2025", "UROP & Q-Club", "IoT ETL & VP Leadership"),
-        ("2026", "AIoT & Hackathons", "Patent Filing & Podiums"),
-        ("2027", "Graduation", "SDE & Applied AI Roles"),
-    ]
-    parts = [
-        f'<rect x="1" y="1" width="1198" height="136" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>',
-        f'<line x1="110" y1="54" x2="1090" y2="54" stroke="{t["border"]}" stroke-width="2"/>',
-    ]
-    for i, (yr, h, sub) in enumerate(stops):
-        cx = 110 + i * 245
-        c = t["mint"] if i >= 3 else t["accent"]
-        parts.append(
-            f'<text x="{cx}" y="34" text-anchor="middle" fill="{c}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{esc(yr)}</text>'
-            f'<circle cx="{cx}" cy="54" r="6" fill="{t["bg"]}" stroke="{c}" stroke-width="2.5"/>'
-            f'<text x="{cx}" y="84" text-anchor="middle" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="14" font-weight="700">{esc(h)}</text>'
-            f'<text x="{cx}" y="106" text-anchor="middle" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="12">{esc(sub)}</text>'
-        )
-    return svg_wrap(138, "".join(parts), t)
-
-
-def render_experience(t):
-    roles = [
-        ("Vice President", "IoT Alliance & Quality Club SRMIST", "DEC 2025 – PRESENT", "Club governance, Lean SOPs, technical workshops, and full-stack onboarding portal (Node.js, Three.js)."),
-        ("Undergraduate Researcher", "SRMIST UROP · Environmental IoT", "JUL 2025 – JUL 2026", "Built modular Python ETL, data cleaning, and validation pipelines for IoT telemetry sensor arrays."),
-        ("Associate Lead (Editorial)", "SRMKZILLA · Campus Tech Community", "NOV 2024 – FEB 2026", "Directed technical documentation, release communications, and cross-functional content workflows."),
-    ]
-    parts = []
-    for i, (role, org, span, desc) in enumerate(roles):
-        x = 1 + i * 408
-        parts.append(
-            f'<rect x="{x}" y="1" width="382" height="162" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>'
-            f'<text x="{x+22}" y="28" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{esc(span)}</text>'
-            f'<text x="{x+22}" y="54" fill="{t["ink"]}" font-family="{FONT_SANS}" font-size="16" font-weight="700">{esc(role)}</text>'
-            f'<text x="{x+22}" y="76" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="12.5" font-weight="600">{esc(org)}</text>'
-            f'<line x1="{x+22}" y1="92" x2="{x+360}" y2="92" stroke="{t["border"]}"/>'
-            f'<text x="{x+22}" y="116" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="12.5">{esc(desc[:54])}</text>'
-            f'<text x="{x+22}" y="136" fill="{t["sub"]}" font-family="{FONT_SANS}" font-size="12.5">{esc(desc[54:].lstrip())}</text>'
-        )
-    return svg_wrap(164, "".join(parts), t)
 
 
 def render_stack(t):
@@ -336,18 +345,17 @@ def main():
             "whoami.svg": render_whoami(t),
             "s02.svg": render_sec("02", "SYSTEM MAP", "ARCHITECTURE.TOPOLOGY", t),
             "ecosystem.svg": render_ecosystem(t),
-            "s03.svg": render_sec("03", "SELECTED SYSTEMS", "PRODUCTION & RESEARCH", t),
+            "s03.svg": render_sec("03", "SELECTED SYSTEMS", "BUILDS & ARCHITECTURE", t),
             "projects.svg": render_projects(t),
-            "s04.svg": render_sec("04", "TELEMETRY", "METRICS & ACTIVITY", t),
-            "telemetry.svg": render_telemetry(t),
+            "s04.svg": render_sec("04", "TELEMETRY", "GITHUB METRICS", t),
             "github-stats.svg": render_stats(gh, t),
-            "s05.svg": render_sec("05", "THE ROUTE", "TIMELINE & ROLES", t),
-            "timeline.svg": render_timeline(t),
-            "experience.svg": render_experience(t),
-            "s06.svg": render_sec("06", "STACK", "TOOLS & RUNTIME", t),
+            "s05.svg": render_sec("05", "STACK", "TOOLS & RUNTIME", t),
             "stack.svg": render_stack(t),
             "footer.svg": render_footer(t),
         }
+        for existing in os.listdir(out):
+            if existing.endswith(".svg") and existing not in files:
+                os.remove(os.path.join(out, existing))
         for fn, content in files.items():
             with open(os.path.join(out, fn), "w", encoding="utf-8") as f:
                 f.write(content)
