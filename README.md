@@ -1,71 +1,80 @@
-# Sivanesan R R
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F5A0,100:00D9F5&height=200&section=header&text=Sivanesan%20R%20R&fontSize=42&fontColor=0d1117&fontAlignY=36&desc=Software%20Engineering%20%7C%20Applied%20AI%20%7C%20AIoT%20Systems&descAlignY=58&descSize=16" width="100%" alt="Sivanesan R R Header" />
 
-**Systems, Edge AI & Full-Stack Engineer**  
-Building cyber-physical systems and distributed AI pipelines — bridging deterministic embedded hardware with scalable cloud software.
-
-- **Education:** B.Tech in Computer Science & Engineering (IoT Specialization), SRM Institute of Science and Technology (`2023 – 2027`)
-- **Leadership:** Vice President, [IoT Alliance & Quality Club SRMIST](https://www.linkedin.com/in/sivanesanrr/) · Former Editorial Associate Lead, SRMKZILLA
-- **Research:** Former Undergraduate Researcher (UROP) — Environmental IoT telemetry & modular Python ETL/validation pipelines
-- **Recognition:** Patent-Pending Edge AI Hardware · 2nd Place, Code2Career Hackathon 2026 · Top 50 Finalist, Shine National Healthcare Hackathon
+  <a href="https://github.com/sivan73">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3000&pause=1000&color=00D9F5&center=true&vCenter=true&width=680&lines=Backend+and+Full-Stack+Systems+%7C+Python+%7C+TypeScript+%7C+PostgreSQL;Applied+AI+and+NLP+Pipelines+%7C+FastAPI+%7C+Vector+Search+%7C+NLI;AIoT+and+Edge+Firmware+%7C+ESP32-S3+%7C+FreeRTOS+%7C+63.2ms+Inference" alt="Typing SVG" />
+  </a>
+</div>
 
 ---
 
-### Selected Engineering & Research
+Software engineer focused on scalable backend services, full-stack web applications, and applied AI/ML systems—with deep roots in AIoT and embedded firmware. Most of my work centers on architecting async APIs, data validation pipelines, and inference workflows, and connecting them down to deterministic C++ and FreeRTOS edge hardware.
 
-| System | Architecture & Stack | Key Outcomes |
-| :--- | :--- | :--- |
-| **[Breath-Based Intoxication Detection](https://github.com/sivan73)** *(Patent-Pending)* | `ESP32-S3` · `FreeRTOS` · `C++` · `ADS1115` · `Firebase` | Dual-core RTOS task scheduling across multi-gas (`MQ-3/7/135`) and barometric sensors with **63.2 ms** on-device inference latency and async cloud telemetry. |
-| **[FactGuard AI](https://github.com/sivan73)** | `Python` · `FastAPI` · `faster-whisper` · `BAAI/bge-m3` · `Docker` | Asynchronous speech-to-text and claim verification engine combining `spaCy` extraction, dense retrieval, and Cross-Encoder NLI with automated `Pytest` suites. |
-| **[Smart Campus Energy Orchestrator](https://github.com/sivan73)** | `Next.js` · `Node.js` · `PostgreSQL` · `ESP32` · `REST` | Full-stack energy telemetry dashboard and automated hardware load-interlock system for real-time campus power management. |
-| **[Femura](https://github.com/sivan73)** | `Python` · `scikit-learn` · `SHAP` · `LIME` · `React` | Explainable PCOS risk screening web application using `BalancedRandomForest` and `SMOTE` with per-prediction feature attribution. |
-| **[HomeLander](https://github.com/sivan73)** | `Raspberry Pi 3A+` · `Python` · `MPU-9250` · `SLAM` | Autonomous indoor navigation rover fusing 9-DOF IMU odometry and servo-swept ultrasonic ranging for real-time occupancy mapping. |
+Final-year B.Tech CSE (IoT Specialization) undergrad at SRMIST and Vice President at **IoT Alliance & Quality Club**, where I built the club's centralized member-onboarding portal (`Node.js`, `REST`, `Three.js`). Previously an Undergraduate Researcher (UROP) building modular Python ETL pipelines and telemetry workflows for environmental IoT sensor networks.
+
+**Milestones:** Patent-pending AIoT hardware · 2nd Place, Code2Career Hackathon 2026 · Top 50 Finalist, Shine National Healthcare Hackathon
 
 ---
 
-### Technical Stack
+### Selected Work
 
-**Languages**  
-![Python](https://img.shields.io/badge/Python-161B22?style=flat-square&logo=python&logoColor=3776AB)
-![C++](https://img.shields.io/badge/C%2B%2B-161B22?style=flat-square&logo=cplusplus&logoColor=00599C)
-![TypeScript](https://img.shields.io/badge/TypeScript-161B22?style=flat-square&logo=typescript&logoColor=3178C6)
-![JavaScript](https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=F7DF1E)
-![SQL](https://img.shields.io/badge/SQL-161B22?style=flat-square&logo=postgresql&logoColor=4169E1)
+**[FactGuard AI](https://github.com/sivan73)**  
+Asynchronous audio transcription and claim-verification backend. Combines `faster-whisper`, `spaCy`, `BAAI/bge-m3` dense vector retrieval, and Cross-Encoder NLI behind a `FastAPI` service, containerized with `Docker` and covered by automated `Pytest` suites.
 
-**AI, NLP & Data**  
-![scikit-learn](https://img.shields.io/badge/scikit--learn-161B22?style=flat-square&logo=scikitlearn&logoColor=F7931E)
-![Hugging Face](https://img.shields.io/badge/Hugging_Face-161B22?style=flat-square&logo=huggingface&logoColor=FFD21E)
-![spaCy](https://img.shields.io/badge/spaCy-161B22?style=flat-square&logo=spacy&logoColor=09A3D5)
-![Pandas](https://img.shields.io/badge/Pandas-161B22?style=flat-square&logo=pandas&logoColor=white)
-![KNIME](https://img.shields.io/badge/KNIME-161B22?style=flat-square&logo=knime&logoColor=FFD800)
+**[Smart Campus Energy Orchestrator](https://github.com/sivan73)**  
+Full-stack power telemetry platform and automated hardware load-interlock system. Connects `ESP32` edge nodes over `REST` APIs to a `Next.js`, `Node.js`, and `PostgreSQL` stack for real-time campus energy monitoring and control.
 
-**Backend, Web & Databases**  
-![FastAPI](https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=009688)
-![Node.js](https://img.shields.io/badge/Node.js-161B22?style=flat-square&logo=nodedotjs&logoColor=339933)
-![Next.js](https://img.shields.io/badge/Next.js-161B22?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-161B22?style=flat-square&logo=react&logoColor=61DAFB)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161B22?style=flat-square&logo=postgresql&logoColor=4169E1)
-![Three.js](https://img.shields.io/badge/Three.js-161B22?style=flat-square&logo=threedotjs&logoColor=white)
+**[Femura](https://github.com/sivan73)**  
+Explainable PCOS risk screening web application built with `React` and `scikit-learn` (`BalancedRandomForest` + `SMOTE`), surfacing per-prediction `SHAP` and `LIME` attributions so model outputs remain interpretable rather than black-box scores.
 
-**Embedded, Edge & DevOps**  
-![ESP32](https://img.shields.io/badge/ESP32--S3-161B22?style=flat-square&logo=espressif&logoColor=E7352C)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-161B22?style=flat-square&logo=raspberrypi&logoColor=A22846)
-![FreeRTOS](https://img.shields.io/badge/FreeRTOS-161B22?style=flat-square&logo=arm&logoColor=0091BD)
-![Docker](https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=2496ED)
-![AWS](https://img.shields.io/badge/AWS-161B22?style=flat-square&logo=amazonaws&logoColor=FF9900)
-![Linux](https://img.shields.io/badge/Linux-161B22?style=flat-square&logo=linux&logoColor=FCC624)
+**[Breath-Based Intoxication Detector](https://github.com/sivan73)** *(Patent-Pending)*  
+AIoT multi-gas and barometric breath analysis running on an `ESP32-S3` under dual-core `FreeRTOS`. Samples `MQ-3`, `MQ-7`, `MQ-135`, and `HX710B` sensors through a 16-bit `ADS1115` ADC and hits **63.2 ms** on-device inference latency while streaming async telemetry to `Firebase`.
+
+**[HomeLander](https://github.com/sivan73)**  
+Autonomous indoor navigation and SLAM rover built on a `Raspberry Pi 3A+`, fusing 9-DOF `MPU-9250` IMU odometry with servo-swept ultrasonic ranging.
 
 ---
 
-### Activity & Metrics
+### Stack
 
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=sivan73&show_icons=true&theme=github_dark&hide_border=true&bg_color=0d1117" height="165" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sivan73&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117" height="165" alt="Top Languages" />
-</p>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=py,ts,js,cpp,c,postgres,fastapi,nodejs,nextjs,react,docker,aws,firebase,threejs,linux,git,arduino,raspberrypi&perline=9" alt="Core Tech Stack" />
+</div>
+
+<div align="center">
+  <img src="https://img.shields.io/badge/Pytest-0d1117?style=for-the-badge&logo=pytest&logoColor=00F5A0" alt="Pytest" />
+  <img src="https://img.shields.io/badge/scikit--learn-0d1117?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Hugging_Face-0d1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face" />
+  <img src="https://img.shields.io/badge/spaCy-0d1117?style=for-the-badge&logo=spacy&logoColor=09A3D5" alt="spaCy" />
+  <img src="https://img.shields.io/badge/ESP32--S3-0d1117?style=for-the-badge&logo=espressif&logoColor=FF4D4D" alt="ESP32-S3" />
+  <img src="https://img.shields.io/badge/FreeRTOS-0d1117?style=for-the-badge&logo=arm&logoColor=00D9F5" alt="FreeRTOS" />
+  <img src="https://img.shields.io/badge/Autodesk_Fusion-0d1117?style=for-the-badge&logo=autodesk&logoColor=FF6B00" alt="Autodesk Fusion" />
+</div>
 
 ---
 
-### Connect
+### Telemetry & Activity
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sivanesanrr/)
-[![GitHub](https://img.shields.io/badge/GitHub-161B22?style=flat-square&logo=github&logoColor=white)](https://github.com/sivan73)
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=sivan73&show_icons=true&title_color=00F5A0&icon_color=00D9F5&text_color=c9d1d9&bg_color=0d1117&hide_border=true" height="165" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sivan73&layout=compact&title_color=00F5A0&text_color=c9d1d9&bg_color=0d1117&hide_border=true" height="165" alt="Top Languages" />
+</div>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=sivan73&theme=dark&hide_border=true&background=0d1117&stroke=161B22&ring=00F5A0&fire=00D9F5&currStreakLabel=00F5A0&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" height="165" alt="GitHub Streak" />
+</div>
+
+---
+
+<div align="center">
+  <a href="https://www.linkedin.com/in/sivanesanrr/">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" />
+  </a>
+  <a href="https://github.com/sivan73">
+    <img src="https://img.shields.io/badge/GitHub-00D9F5?style=for-the-badge&logo=github&logoColor=0d1117" alt="GitHub" />
+  </a>
+</div>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F5A0,100:00D9F5&height=90&section=footer" width="100%" alt="Footer Wave" />
+</div>
